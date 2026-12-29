@@ -1,0 +1,17 @@
+const express=require('express');
+const helmet=require('helmet');
+const cookieParser=require('cookie-parser');
+const errorHandler=require('./middleware/errorHandler');
+const app=express();
+app.use(helmet());
+app.use(express.json({limit:'10kb'}));
+app.use(cookieParser());
+app.use('/auth',require('./routes/auth'));
+app.use('/api/posts',require('./routes/posts'));
+app.use('/api/users',require('./routes/users'));
+app.use('/admin',require('./routes/admin'));
+app.get('/chat',(req,res)=>res.sendFile(require('node:path').join(__dirname,'..','public','chat.html')));
+app.get('/chat.js',(req,res)=>res.sendFile(require('node:path').join(__dirname,'..','public','chat.js')));
+app.use((req,res)=>res.status(404).json({error:'Маршрут не найден'}));
+app.use(errorHandler);
+module.exports=app;

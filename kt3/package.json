@@ -1,0 +1,26 @@
+{
+  "name": "kt3",
+  "version": "1.0.0",
+  "description": "REST API для блога — КТ3",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "node src/index.js",
+    "migrate": "prisma migrate deploy",
+    "generate": "prisma generate"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "dotenv": "^18.0.10",
+    "express": "^4.22.3",
+    "joi": "^17.13.9",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "prisma": "^6.19.3"
+  }
+}

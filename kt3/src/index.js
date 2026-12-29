@@ -1,0 +1,13 @@
+const express = require('express');
+const { port } = require('./config');
+const users = require('./routes/users');
+const posts = require('./routes/posts');
+const errorHandler = require('./middleware/errorHandler');
+const app = express();
+app.use(express.json());
+app.use('/api/users', users);
+app.use('/api/posts', posts);
+app.use((req, res) => res.status(404).json({ error: 'Маршрут не найден' }));
+app.use(errorHandler);
+if (require.main === module) app.listen(port, () => console.log('API: http://localhost:' + port));
+module.exports = app;

@@ -1,0 +1,8 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>КТ5 — чат блога</title>
+<style>body{max-width:640px;margin:auto;padding:20px;font:16px system-ui}input,button{padding:8px;margin:3px}input{width:200px}#events{white-space:pre-wrap;background:#f0f3f5;padding:12px;min-height:180px}</style>
+<h1>Realtime чат</h1>
+<p>Зарегистрируйте пользователя или войдите, затем откройте вторую вкладку с другим аккаунтом.</p>
+<input id="name" placeholder="Имя"><input id="email" placeholder="email"><input id="password" placeholder="Пароль" type="password"><button id="register">Регистрация</button><button id="login">Вход</button>
+<p><input id="room" placeholder="Комната (например blog)"><button id="join">Войти</button><button id="leave">Выйти</button></p>
+<p><input id="msg" placeholder="Сообщение"><button id="send">Общее</button><button id="roomSend">В комнату</button></p><pre id="events"></pre>
+<script src="/socket.io/socket.io.js"></script><script src="/chat.js"></script></html>
